@@ -13,14 +13,14 @@
     <header class="navbar">
       <a class="brand" @click.prevent="scrollToSection('inicio')">
         <img src="/logo.png" alt="AGR Logo" />
-        <span>AGR</span>
+        <span>AGR STUDIO</span>
       </a>
 
       <nav class="nav-links">
         <a @click.prevent="scrollToSection('inicio')">Inicio</a>
         <a @click.prevent="scrollToSection('servicios')">Servicios</a>
         <a @click.prevent="scrollToSection('proceso')">Proceso</a>
-        <a @click.prevent="scrollToSection('productos')">Productos</a>
+        <a @click.prevent="scrollToSection('productos')">Portafolio</a>
         <a @click.prevent="scrollToSection('sobre')">Sobre AGR</a>
         <a @click.prevent="scrollToSection('tecnologias')">Tecnologías</a>
         <a @click.prevent="scrollToSection('contacto')">Contacto</a>
@@ -43,24 +43,23 @@
           <img src="/logo.png" alt="AGR Logo" class="hero-logo" />
         </div>
 
-        <h1>AGR</h1>
+        <h1>¿Tienes una idea?</h1>
 
         <p class="subtitle">
-          Software para negocios reales.
+          La convertimos en una solución digital.
         </p>
 
         <p class="description">
-          AGR Studio desarrolla sistemas web, aplicaciones móviles y soluciones digitales
-          listas para producción, pensadas para optimizar procesos y hacer crecer negocios.
+          Desarrollamos páginas web, aplicaciones Android, sistemas administrativos y catálogos digitales a la medida de tu negocio. Desde el diseño hasta la implementación y el soporte.
         </p>
 
         <div class="hero-location">
-          📍 Trinidad - Beni, Bolivia
+          📍 Trinidad - Beni, Bolivia · Atención en toda Bolivia
         </div>
 
         <div class="actions">
           <q-btn
-            label="Ver productos"
+            label="Conoce nuestros proyectos"
             icon="work"
             class="btn-primary shine-btn"
             unelevated
@@ -68,11 +67,13 @@
           />
 
           <q-btn
-            label="Solicitar sistema"
+            label="Cotizar por WhatsApp"
             icon="chat"
             class="btn-secondary shine-btn"
             unelevated
-            @click="scrollToSection('contacto')"
+            :href="whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
           />
         </div>
 
@@ -139,6 +140,17 @@
             </q-card-section>
           </q-card>
         </div>
+        <div class="col-12 col-md-4" v-for="service in additionalServices" :key="service.title">
+          <q-card class="glass-card premium-card">
+            <q-card-section>
+              <q-icon :name="service.icon" size="46px" class="icon-blue" />
+              <h3>{{ service.title }}</h3>
+              <p>{{ service.description }}</p>
+              <q-btn flat no-caps label="Consultar servicio" icon-right="arrow_forward" color="primary"
+                :href="serviceWhatsapp(service.title)" target="_blank" rel="noopener noreferrer" />
+            </q-card-section>
+          </q-card>
+        </div>
       </div>
     </section>
 
@@ -162,8 +174,8 @@
     <!-- PRODUCTOS -->
     <section id="productos" class="section cases-section reveal-section">
       <div class="section-title">
-        <span>Productos AGR Studio</span>
-        <h2>Soluciones desarrolladas para negocios reales</h2>
+        <span>Portafolio AGR Studio</span>
+        <h2>Proyectos y soluciones de AGR Studio</h2>
       </div>
 
       <!-- AUREA -->
@@ -361,6 +373,25 @@
           </div>
         </div>
       </q-card>
+      <div class="section-title portfolio-heading">
+        <span>Más desarrollos</span>
+        <h2>Experiencia en diferentes sectores</h2>
+        <p>Conoce otros proyectos documentados y soluciones en desarrollo.</p>
+      </div>
+      <div class="portfolio-grid">
+        <article v-for="project in portfolioProjects" :key="project.title" class="portfolio-card">
+          <div class="portfolio-icon"><q-icon :name="project.icon" size="34px" /></div>
+          <span class="portfolio-category">{{ project.category }}</span>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.description }}</p>
+          <div class="portfolio-actions">
+            <q-btn v-if="project.url" no-caps unelevated label="Ver sitio" icon-right="open_in_new"
+              class="btn-primary" :href="project.url" target="_blank" rel="noopener noreferrer" />
+            <q-btn no-caps flat label="Consultar solución" icon-right="arrow_forward" color="primary"
+              :href="serviceWhatsapp(project.title)" target="_blank" rel="noopener noreferrer" />
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- SOBRE AGR -->
@@ -392,7 +423,7 @@
           <div class="about-contact">
             <span>📍 Trinidad - Beni, Bolivia</span>
             <span>📧 alexby2g@gmail.com</span>
-            <span>📱 +591 63285735</span>
+            <span>📱 +591 74713687</span>
           </div>
 
           <div class="about-social">
@@ -487,17 +518,16 @@
     <!-- CONTACTO -->
     <section id="contacto" class="section contact-section reveal-section">
       <div class="contact-box premium-card">
-        <h2>¿Necesitas un sistema para tu negocio?</h2>
+        <h2>Hablemos de tu próximo proyecto</h2>
 
         <p>
-          En AGR Studio diseñamos y desarrollamos soluciones digitales reales,
-          listas para operar y crecer junto a tu negocio.
+          Cuéntanos qué necesitas. Te ayudamos a definir el alcance, las funcionalidades y una cotización personalizada para tu negocio.
         </p>
 
         <div class="contact-info">
           <span>📍 Trinidad - Beni, Bolivia</span>
           <span>📧 alexby2g@gmail.com</span>
-          <span>📱 +591 63285735</span>
+          <span>📱 +591 74713687</span>
         </div>
 
         <div class="contact-buttons">
@@ -519,7 +549,7 @@
       <div class="footer-contact">
         <span>📍 Trinidad - Beni</span>
         <span>📧 alexby2g@gmail.com</span>
-        <span>📱 +591 63285735</span>
+        <span>📱 +591 74713687</span>
       </div>
 
       <div class="footer-social">
@@ -580,8 +610,26 @@ import { computed, onMounted, ref } from 'vue'
 
 const facebookUrl = 'https://www.facebook.com/search/top?q=AGR%20Studio'
 const instagramUrl = 'https://www.instagram.com/agrstudio.dev/'
-const whatsappUrl = 'https://wa.me/59163285735?text=Hola%20AGR%20Studio,%20quiero%20cotizar%20un%20sistema%20para%20mi%20negocio.'
+const whatsappUrl = 'https://wa.me/59174713687?text=Hola%20AGR%20Studio,%20quiero%20cotizar%20un%20sistema%20para%20mi%20negocio.'
 const emailUrl = 'mailto:alexby2g@gmail.com?subject=Solicitud%20de%20sistema%20AGR%20Studio&body=Hola%20AGR%20Studio,%20quiero%20informaci%C3%B3n%20sobre%20un%20sistema%20para%20mi%20negocio.'
+
+const additionalServices = [
+  { title: 'Páginas web profesionales', icon: 'web', description: 'Sitios empresariales, páginas de presentación y portafolios adaptados a computadoras y celulares.' },
+  { title: 'Catálogos y tiendas digitales', icon: 'shopping_cart', description: 'Exhibe productos, promociones y novedades con consultas y pedidos por WhatsApp.' },
+  { title: 'Soporte e integraciones', icon: 'support_agent', description: 'Mantenimiento, corrección de errores, mejoras de sistemas, despliegues e integraciones inteligentes según el alcance del proyecto.' }
+]
+
+const portfolioProjects = [
+  { title: 'Yanbal con Andrea', category: 'Catálogo digital', icon: 'shopping_bag', description: 'Catálogo de belleza, promociones, administración de contenido y consultas por WhatsApp.', url: 'https://yambalcontigo.vercel.app/' },
+  { title: 'VITI', category: 'Plataforma web y Android', icon: 'devices', description: 'Plataforma web con aplicación Android y experiencia adaptada al teléfono.', url: 'https://viti-frontend.vercel.app/' },
+  { title: 'Motrix', category: 'Movilidad · Proyecto documentado', icon: 'two_wheeler', description: 'Desarrollo de un sistema web y móvil orientado al servicio de mototaxis.' },
+  { title: 'FitFamily', category: 'Comercio · En desarrollo', icon: 'storefront', description: 'Proyecto de gestión comercial con arquitectura independiente y objetivos de catálogo, stock, clientes y pedidos.' },
+  { title: 'San Aurelio', category: 'Web multimedia', icon: 'auto_stories', description: 'Experiencia narrativa digital con capítulos, textos e imágenes.' }
+]
+
+function serviceWhatsapp(service) {
+  return 'https://wa.me/59174713687?text=' + encodeURIComponent('Hola AGR Studio, me interesa una solución de ' + service + '. ¿Podemos conversar sobre una cotización?')
+}
 
 const statsSectionRef = ref(null)
 const statsStarted = ref(false)
@@ -590,9 +638,9 @@ const currentGalleryKey = ref('aurea')
 const currentImageIndex = ref(0)
 
 const stats = ref([
-  { target: 2, display: 0, prefix: '', suffix: '+', label: 'Productos desarrollados' },
-  { target: 2, display: 0, prefix: '', suffix: '', label: 'Soluciones web y Android' },
-  { target: 100, display: 0, prefix: '', suffix: '%', label: 'Desarrollo personalizado' },
+  { target: 7, display: 0, prefix: '', suffix: '', label: 'Proyectos en portafolio' },
+  { target: 6, display: 0, prefix: '', suffix: '', label: 'Áreas de servicio' },
+  { target: 5, display: 0, prefix: '', suffix: '', label: 'Etapas de trabajo' },
   { target: 24, display: 0, prefix: '', suffix: '/7', label: 'Presencia digital' }
 ])
 
@@ -644,7 +692,10 @@ const techs = [
   'Android',
   'Render',
   'Vercel',
-  'GitHub'
+  'GitHub',
+  'Cloudflare R2',
+  'Neon',
+  'Vite'
 ]
 
 const galleries = {
@@ -2217,4 +2268,66 @@ onMounted(() => {
     width: 100%;
   }
 }
+
+/* Identidad comercial: azul, turquesa y superficies claras. */
+.page { background: #f4f9fc; color: #102a43 !important; }
+.animated-bg, .hero-glow { display: none; }
+.navbar { background: rgba(255,255,255,.97); border-bottom: 1px solid #dce8ef; box-shadow: 0 4px 20px #173a5210; padding-inline: 5%; gap: 20px; }
+.brand { color: #123653; font-size: 1.05rem; letter-spacing: 1px; white-space: nowrap; }
+.brand img, .logo-frame, .about-logo { animation: none; box-shadow: none; background: #e7f3fa; }
+.nav-links a, .nav-social .q-btn { color: #29465e; }
+.nav-links a::after { background: #008ca8; }
+.hero { min-height: 72vh; background: linear-gradient(155deg,#d3f7f6 0%,#f9fcff 42%,#dfedfa 78%,#9bdfed 100%); }
+.hero::after { content: ''; pointer-events: none; position: absolute; width: 130%; height: 180px; bottom: -120px; left: -15%; background: #0e9ac0; border-radius: 50%; opacity: .13; transform: rotate(-5deg); }
+.hero h1 { font-size: clamp(2.8rem,6.4vw,5.4rem); line-height: 1.12; letter-spacing: -0.045em; color: #123653; background: none; -webkit-text-fill-color: #123653; text-shadow: none; animation: none; }
+.subtitle { color: #006d91; line-height: 1.25; font-size: clamp(1.45rem,3vw,2.5rem); }
+.description, .hero-location { color: #36536a; }
+.hero-location { background: #ffffffbd; border-color: #c7dce8; box-shadow: none; }
+.hero-social a, .footer-social a { color: #244b66; background: #fff; border-color: #d5e3ed; }
+.hero-social a:hover, .footer-social a:hover { color: #005a84; background: #e0f3f8; }
+.btn-primary { background: #086ea9; }
+.btn-secondary { background: #007c78; }
+.btn-outline { color: #164c70; background: #fff; border-color: #c6dce7; }
+.shine-btn::before, .premium-card::before, .premium-card::after { display: none; }
+.process-card::before { display: block; top: 0; height: 3px; background: #13a3be; left: 20px; right: 20px; width: auto; transform: none; }
+.section { scroll-margin-top: 92px; }
+.section-title span { color: #00778e; letter-spacing: 2px; }
+.section-title h2 { color: #123653; line-height: 1.18; font-size: clamp(1.8rem,4vw,2.8rem); }
+.stat-card, .glass-card, .project-card, .case-card, .about-card, .process-card, .why-card, .tech-item, .contact-box, .portfolio-card { background: #fff; color: #173a52; border: 1px solid #dbe7ef; box-shadow: 0 10px 28px #163b5610; border-radius: 20px; }
+.stat-card strong, .why-card .q-icon { color: #007ba8; }
+.stat-card span, .glass-card p, .project-card p, .case-info p, .about-card p, .process-card p, .why-card p, .contact-box p { color: #435b70; }
+.process-number { color: #c9e1ec; }
+.floating-icon { animation: none; }
+.icon-blue, .icon-purple, .icon-cyan { color: #007ca8; }
+.glass-card { height: 100%; min-height: 230px; }
+.glass-card h3, .process-card h3 { line-height: 1.25; font-size: 1.4rem; }
+.case-aurea { border-top: 4px solid #a44374; }
+.case-fit { border-top: 4px solid #008a67; }
+.project-meta span, .about-contact span, .contact-info span { color: #244b66; background: #eff6fa; border-color: #dbe7ef; }
+.feature-list span { color: #244b66; }
+.project-badge { color: #05618c; background: #e4f3fa; }
+.project-badge.green, .status-badge.online { color: #08724e; background: #e1f5ec; box-shadow: none; }
+.chips .q-chip { color: #24506c; background: #eaf4f8; }
+.chips .q-chip:hover { background: #d6eef6; }
+.why-section,.tech-section,.about-section,.cases-section,.process-section { background: #eaf3f8; }
+.screenshot-frame { border-color: #d5e4ed; box-shadow: 0 8px 24px #12365326; }
+.footer { background: #e0edf5; border-color: #c7dce8; }
+.footer span,.footer p { color: #36536a; }
+.footer strong { letter-spacing: 1px; }
+.floating-whatsapp { animation: none; background: #13864e; color: white; box-shadow: 0 8px 24px #13864e40; }
+.whatsapp-btn { background: #087a45; color: white; }
+.portfolio-heading { margin-top: 55px; }
+.portfolio-heading p { color: #435b70; margin-top: 12px; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.portfolio-card { padding: 26px; display: flex; flex-direction: column; align-items: flex-start; }
+.portfolio-icon { padding: 12px; background: #e4f3fa; color: #007ba8; border-radius: 14px; margin-bottom: 16px; }
+.portfolio-category { color: #006e81; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.portfolio-card h3 { font-size: 1.5rem; line-height: 1.25; margin: 10px 0; font-weight: 800; }
+.portfolio-card p { color: #435b70; line-height: 1.6; flex: 1; }
+.portfolio-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.reveal-section { opacity: 1; transform: none; }
+@media(max-width:1100px) { .portfolio-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:900px) { .navbar { height: auto; min-height: 76px; padding: 12px 5%; flex-wrap: wrap; gap: 10px; } .nav-links { display: flex; width: 100%; gap: 16px; overflow-x: auto; white-space: nowrap; padding-bottom: 8px; } .nav-links a { flex: 0 0 auto; } .section { scroll-margin-top: 125px; } .hero { min-height: 65vh; } }
+@media(max-width:620px) { .portfolio-grid { grid-template-columns: 1fr; } .hero { padding: 48px 6%; } .hero h1 { letter-spacing: -.04em; } .logo-frame { width: 96px; height: 96px; border-radius: 24px; } .hero-logo { border-radius: 19px; } .section { padding: 50px 5%; } .case-card { padding: 14px; } .portfolio-card { padding: 20px; } .hero .actions .q-btn { width: 100%; } }
+@media(prefers-reduced-motion:reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 </style>
