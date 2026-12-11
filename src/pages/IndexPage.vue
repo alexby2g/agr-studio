@@ -373,6 +373,56 @@
           </div>
         </div>
       </q-card>
+      <!-- YANBAL DESTACADO -->
+      <q-card class="case-card case-yanbal premium-card">
+        <div class="case-grid">
+          <div class="case-info">
+            <div class="project-top">
+              <div class="project-logo-wrap yanbal-logo-wrap">
+                <span class="yanbal-brand">YANBAL <small>con Andrea</small></span>
+              </div>
+              <div><div class="project-badge">Catálogo digital y sitio comercial</div></div>
+            </div>
+            <h3>Yanbal con Andrea</h3>
+            <p>Una experiencia de belleza y venta directa con identidad visual propia, campañas por temporada, catálogo interactivo, videos y contacto con Andrea.</p>
+            <div class="feature-list">
+              <span>✔ Portada y campañas promocionales</span>
+              <span>✔ Catálogo y lista de favoritos</span>
+              <span>✔ Videos, recuerdos y logros</span>
+              <span>✔ Mostradores y recomendaciones</span>
+              <span>✔ Panel de administración</span>
+              <span>✔ Consultas por WhatsApp</span>
+            </div>
+            <div class="chips">
+              <q-chip v-for="tech in ['Vue 3','Vite','Vercel','Render','Neon','Cloudflare R2']" :key="tech">{{ tech }}</q-chip>
+            </div>
+            <div class="project-actions">
+              <q-btn no-caps label="Visitar proyecto" icon="open_in_new" class="btn-primary" unelevated href="https://yambalcontigo.vercel.app/" target="_blank" rel="noopener noreferrer" />
+              <q-btn no-caps label="Solicitar similar" icon="chat" class="btn-outline" unelevated :href="serviceWhatsapp('un catálogo como Yanbal con Andrea')" target="_blank" rel="noopener noreferrer" />
+            </div>
+          </div>
+          <div class="yanbal-preview">
+            <template v-if="yanbalScreenshotsAvailable">
+              <button type="button" class="screenshot-frame main-shot yanbal-shot" @click="openGallery('yanbal', 0)" aria-label="Ampliar portada Yanbal">
+                <img :src="galleries.yanbal.images[0].src" alt="Portada de temporada de Yanbal con Andrea" loading="lazy" />
+              </button>
+              <div class="mini-shots">
+                <button v-for="(image,index) in galleries.yanbal.images.slice(1)" :key="image.src" type="button" class="screenshot-frame yanbal-shot" @click="openGallery('yanbal', index + 1)" :aria-label="'Ampliar ' + image.title">
+                  <img :src="image.src" :alt="image.title" loading="lazy" />
+                </button>
+              </div>
+              <q-btn flat no-caps color="primary" icon="photo_library" label="Ver galería de capturas" @click="openGallery('yanbal', 0)" />
+            </template>
+            <template v-else>
+              <a class="yanbal-cover" href="https://yambalcontigo.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <img src="https://yambalcontigo.vercel.app/brand/social-cover-v1.png" alt="Imagen de presentación de Yanbal con Andrea" loading="lazy" />
+              </a>
+              <p class="yanbal-caption">Explora la experiencia completa en el sitio del proyecto.</p>
+            </template>
+          </div>
+        </div>
+      </q-card>
+
       <div class="section-title portfolio-heading">
         <span>Más desarrollos</span>
         <h2>Experiencia en diferentes sectores</h2>
@@ -620,7 +670,6 @@ const additionalServices = [
 ]
 
 const portfolioProjects = [
-  { title: 'Yanbal con Andrea', category: 'Catálogo digital', icon: 'shopping_bag', description: 'Catálogo de belleza, promociones, administración de contenido y consultas por WhatsApp.', url: 'https://yambalcontigo.vercel.app/' },
   { title: 'VITI', category: 'Plataforma web y Android', icon: 'devices', description: 'Plataforma web con aplicación Android y experiencia adaptada al teléfono.', url: 'https://viti-frontend.vercel.app/' },
   { title: 'Motrix', category: 'Movilidad · Proyecto documentado', icon: 'two_wheeler', description: 'Desarrollo de un sistema web y móvil orientado al servicio de mototaxis.' },
   { title: 'FitFamily', category: 'Comercio · En desarrollo', icon: 'storefront', description: 'Proyecto de gestión comercial con arquitectura independiente y objetivos de catálogo, stock, clientes y pedidos.' },
@@ -698,7 +747,16 @@ const techs = [
   'Vite'
 ]
 
+const yanbalScreenshotsAvailable = ref(false)
 const galleries = {
+  yanbal: {
+    title: 'Yanbal con Andrea',
+    images: [
+      { title: 'Portada navideña', src: '/proyectos/yanbal-1.jpg' },
+      { title: 'Bienvenida y catálogo', src: '/proyectos/yanbal-2.jpg' },
+      { title: 'Videos y experiencias', src: '/proyectos/yanbal-3.jpg' }
+    ]
+  },
   aurea: {
     title: 'AUREA Beauty Salon',
     images: [
@@ -779,6 +837,15 @@ function scrollToSection(id) {
 }
 
 onMounted(() => {
+  Promise.all(galleries.yanbal.images.map(({ src }) => new Promise((resolve) => {
+    const image = new Image()
+    image.onload = () => resolve(true)
+    image.onerror = () => resolve(false)
+    image.src = src
+  }))).then((results) => {
+    yanbalScreenshotsAvailable.value = results.every(Boolean)
+  })
+
   if (statsSectionRef.value) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -2330,4 +2397,15 @@ onMounted(() => {
 @media(max-width:900px) { .navbar { height: auto; min-height: 76px; padding: 12px 5%; flex-wrap: wrap; gap: 10px; } .nav-links { display: flex; width: 100%; gap: 16px; overflow-x: auto; white-space: nowrap; padding-bottom: 8px; } .nav-links a { flex: 0 0 auto; } .section { scroll-margin-top: 125px; } .hero { min-height: 65vh; } }
 @media(max-width:620px) { .portfolio-grid { grid-template-columns: 1fr; } .hero { padding: 48px 6%; } .hero h1 { letter-spacing: -.04em; } .logo-frame { width: 96px; height: 96px; border-radius: 24px; } .hero-logo { border-radius: 19px; } .section { padding: 50px 5%; } .case-card { padding: 14px; } .portfolio-card { padding: 20px; } .hero .actions .q-btn { width: 100%; } }
 @media(prefers-reduced-motion:reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.case-yanbal { border-top: 4px solid #a33660; }
+.yanbal-logo-wrap { width: 150px; background: #fff1f5; }
+.yanbal-brand { color: #562640; font-size: 1.1rem; font-weight: 800; letter-spacing: .13em; text-align: center; }
+.yanbal-brand small { display: block; font: italic 1.1rem Georgia, serif; letter-spacing: 0; margin-top: 4px; }
+.yanbal-preview { min-width: 0; display: grid; gap: 14px; }
+.yanbal-shot { padding: 0; background: #f8f1ed; }
+.yanbal-shot img { object-fit: contain; }
+.yanbal-cover { display: block; overflow: hidden; border: 1px solid #e3d6dc; border-radius: 18px; background: #f6e6ed; }
+.yanbal-cover img { width: 100%; display: block; aspect-ratio: 1.9; object-fit: contain; }
+.yanbal-caption { color: #435b70; text-align: center; margin: 0; }
 </style>
