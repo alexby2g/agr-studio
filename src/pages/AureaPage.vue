@@ -61,7 +61,7 @@
         label="Contactar por WhatsApp"
         icon="chat"
         class="whatsapp-btn"
-        href="https://wa.me/59163285735?text=Hola%20AGR,%20quiero%20un%20sistema%20parecido%20a%20AUREA%20Beauty."
+        href="https://wa.me/59174713687?text=Hola%20AGR,%20quiero%20un%20sistema%20parecido%20a%20AUREA%20Beauty."
         target="_blank"
       />
     </section>
