@@ -86,7 +86,7 @@
         </div>
       </div>
       <figure class="agr-mascot">
-        <img src="/agr-mascota.webp" alt="Mascota de AGR Studio, un perrito con traje azul y corbata roja" width="320" height="320" fetchpriority="high" />
+        <img src="/agr-mascota.webp?v=hd2" alt="Mascota de AGR Studio, un perrito con traje azul y corbata roja" width="1254" height="1254" fetchpriority="high" />
         <figcaption><strong>Soy un exitoso</strong><span>La tecnología también tiene personalidad.</span></figcaption>
       </figure>
     </section>
