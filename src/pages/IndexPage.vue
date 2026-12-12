@@ -39,8 +39,9 @@
       <div class="hero-glow glow-two"></div>
 
       <div class="hero-content">
-        <div class="logo-frame">
-          <img src="/logo.png" alt="AGR Logo" class="hero-logo" />
+        <div class="hero-brandline">
+          <img src="/logo.png" alt="AGR Studio" width="44" height="44" />
+          <span>Software · Tecnología · Innovación</span>
         </div>
 
         <h1>¿Tienes una idea?</h1>
@@ -84,6 +85,10 @@
           <a :href="emailUrl">Email</a>
         </div>
       </div>
+      <figure class="agr-mascot">
+        <img src="/agr-mascota.webp" alt="Mascota de AGR Studio, un perrito con traje azul y corbata roja" width="320" height="320" fetchpriority="high" />
+        <figcaption><strong>Soy un exitoso</strong><span>La tecnología también tiene personalidad.</span></figcaption>
+      </figure>
     </section>
 
     <!-- STATS ANIMADOS -->
@@ -671,7 +676,6 @@ const additionalServices = [
 
 const portfolioProjects = [
   { title: 'VITI', category: 'Plataforma web y Android', icon: 'devices', description: 'Plataforma web con aplicación Android y experiencia adaptada al teléfono.', url: 'https://viti-frontend.vercel.app/' },
-  { title: 'Motrix', category: 'Movilidad · Proyecto documentado', icon: 'two_wheeler', description: 'Desarrollo de un sistema web y móvil orientado al servicio de mototaxis.' },
   { title: 'FitFamily', category: 'Comercio · En desarrollo', icon: 'storefront', description: 'Proyecto de gestión comercial con arquitectura independiente y objetivos de catálogo, stock, clientes y pedidos.' },
   { title: 'San Aurelio', category: 'Web multimedia', icon: 'auto_stories', description: 'Experiencia narrativa digital con capítulos, textos e imágenes.' }
 ]
@@ -687,7 +691,7 @@ const currentGalleryKey = ref('aurea')
 const currentImageIndex = ref(0)
 
 const stats = ref([
-  { target: 7, display: 0, prefix: '', suffix: '', label: 'Proyectos en portafolio' },
+  { target: 3 + portfolioProjects.length, display: 0, prefix: '', suffix: '', label: 'Proyectos en portafolio' },
   { target: 6, display: 0, prefix: '', suffix: '', label: 'Áreas de servicio' },
   { target: 5, display: 0, prefix: '', suffix: '', label: 'Etapas de trabajo' },
   { target: 24, display: 0, prefix: '', suffix: '/7', label: 'Presencia digital' }
@@ -2408,4 +2412,18 @@ onMounted(() => {
 .yanbal-cover { display: block; overflow: hidden; border: 1px solid #e3d6dc; border-radius: 18px; background: #f6e6ed; }
 .yanbal-cover img { width: 100%; display: block; aspect-ratio: 1.9; object-fit: contain; }
 .yanbal-caption { color: #435b70; text-align: center; margin: 0; }
+
+/* Mascota e identidad visual AGR Studio */
+.hero { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(240px,.75fr); gap: clamp(28px,5vw,80px); align-items: center; justify-content: center; max-width: none; padding: clamp(44px,6vw,90px) 8%; }
+.hero-content { text-align: left; max-width: 760px; }
+.hero-brandline { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; color: #006d91; font-size: .85rem; font-weight: 700; letter-spacing: .04em; }
+.hero-brandline img { object-fit: contain; border-radius: 10px; flex-shrink: 0; }
+.hero .description { margin: 0; }
+.hero .actions, .hero-social { justify-content: flex-start; }
+.agr-mascot { position: relative; z-index: 2; width: 100%; max-width: 350px; margin: 0 auto; border: 1px solid #c8dfea; border-radius: 26px; background: white; overflow: hidden; box-shadow: 0 14px 40px #164c7017; }
+.agr-mascot img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.agr-mascot figcaption { padding: 16px 12px 20px; text-align: center; color: #123653; display: grid; gap: 4px; }
+.agr-mascot figcaption strong { font-size: 1.25rem; font-weight: 800; }
+.agr-mascot figcaption span { font-size: .83rem; color: #435b70; }
+@media(max-width: 850px) { .hero { grid-template-columns: minmax(0,1fr); gap: 28px; padding: 44px 6%; } .hero-content { text-align: center; margin: auto; } .hero-brandline, .hero .actions, .hero-social { justify-content: center; } .hero .description { margin: auto; } .agr-mascot { max-width: 260px; } }
 </style>
