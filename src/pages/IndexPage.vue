@@ -598,7 +598,7 @@
     <footer class="footer">
       <div>
         <strong>AGR Studio</strong>
-        <span>Software para negocios reales.</span>
+        <span>Software a tu medida.</span>
       </div>
 
       <div class="footer-contact">
